@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply w-screen;
+  }
+  .main-heading {
+    @apply text-4xl text-center font-bold m-4;
+  }
+  .article-container {
+    @apply h-screen flex flex-col bg-[#d5d3cc];
+  }
+
+  /*navbar*/
+  .nav-container {
+    @apply p-4 md:p-6 bg-[#d5d3cc] flex justify-between items-center border-2 border-b-[#101f77] border-transparent;
+  }
+  .heading {
+    @apply text-4xl md:text-5xl font-bold;
+  }
+  .go-back {
+    @apply transition-all px-4 md:px-8 py-2 text-base md:text-xl font-semibold  text-[#ffcdab] bg-gradient-to-r from-[#003366] to-[#3399CC] ;
+    @apply hover:border-2 hover:border-[#101f77] hover:bg-[#d5d3cc] hover:text-[#101f77];
+  }
+
+  /* sidebar,article and footer container*/
+  .outer-container {
+    @apply h-[79%] grow p-6;
+  }
+  .inner-container {
+    @apply h-full flex flex-col md:flex-row;
+  }
+
+  /* sidebar */
+  /* .active {
+    @apply focus:bg-[#101f77] focus:text-[#d5d3cc];
+  } */
+  .sidebar-container {
+    @apply flex-shrink-0 bg-[#d5d3cc] md:flex flex-col justify-start gap-2 overflow-y-scroll text-lg font-bold border-2 border-[#101f77] hidden;
+  }
+  .sidebar-child {
+    @apply transition-all px-8 py-2 border-b-2 border-r-2 border-b-[#101f77] border-r-[#101f77] bg-[#d5d3cc] text-[#101f77];
+    @apply hover:border-b-transparent hover:text-[#d5d3cc] hover:bg-[#101f77];
+  }
+
+  /* content  */
+  .content-container {
+    @apply overflow-y-scroll flex flex-col md:gap-8 md:px-8 text-lg;
+  }
+
+  /*youtube */
+  .youtube-container {
+    @apply flex justify-center items-center;
+  }
+  .youtube-frame {
+    @apply my-8 max-w-[100%] h-[35vh] md:h-[75vh];
+  }
+
+  /* footer */
+  .footer-container {
+    @apply p-6 mt-6 md:p-12 md:mt-0 flex justify-center items-center border-t-2 border-[#101f77];
+  }
+
+  /* mobile navigation */
+  .mobile-menu {
+    @apply h-[1000vh] border-2 border-r-0 border-[#101f77] flex flex-col overflow-auto mb-4 md:hidden;
+  }
+}
+
+
+.news-heading {
+  animation: slide 20s linear infinite;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+@keyframes slide {
+  0% {
+     transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+.underline-animation {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+
+.underline-animation::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px; /* Change this to adjust underline thickness */
+  width: 100%;
+  background-color: currentColor; /* Matches the text color */
+  transform: translateX(-100%);
+}
+
+.underline-animation:hover::after {
+  animation: underline-slide 1s linear,line 2s 1s; ;
+}
+@keyframes underline-slide {
+  0% {
+    transform: translateX(-100%); /* Start off the screen */
+}
+80% {
+    transform: translateX(0); /* Move to the right */
+}
+100% {
+    transform: translateX(0); /* Pause at 100% */
+}
+}
+@keyframes line {
+  0% {
+    transform: translateX(0); 
+}
+
+100% {
+    transform: translateX(0); 
+} 
+}
