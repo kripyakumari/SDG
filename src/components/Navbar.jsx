@@ -15,7 +15,7 @@ const navigation = [
   { name: "Ranking", href: "/rank", current: false },
   { name: "Reports", href: "/reports", current: false },
   { name: "News", href: "/news", current: false },
-  { name: "About", href: "/aboutus", current: false },
+
 ];
 
 function classNames(...classes) {
